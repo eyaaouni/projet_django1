@@ -1,3 +1,12 @@
 from django.contrib import admin
+from AppointmentApp.models import Appointment
+from .models import *
 
-# Register your models here.
+@admin.register(Appointment)
+class AppointmentAdmin(admin.ModelAdmin):
+    list_display = (
+        "id","status","reason","prescription",
+        "duration_minutes","created_at","updated_at","doctor","patient",
+)
+    list_filter = ("status", "doctor", "patient")
+   

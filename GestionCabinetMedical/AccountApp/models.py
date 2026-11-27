@@ -10,6 +10,7 @@ class User(AbstractUser):
     pass
 
 
+
 number_validator = RegexValidator(
     regex=r'^\d{8}$',
     message='Le numéro doit contenir exactement 8 chiffres.'
@@ -27,7 +28,11 @@ class Specialty(models.Model):
     name = models.CharField(max_length=50)
 
     def __str__(self):
-        return self.name
+        return f"{self.name}"
+
+    class Meta:
+        verbose_name = "Specialty"
+        verbose_name_plural = "Specialties"
 
 
 class Doctor(User):
@@ -40,6 +45,9 @@ class Doctor(User):
         ]
     )
 
+    
+
+    
     phone = models.CharField(
         max_length=8,
         unique=True,
@@ -49,8 +57,10 @@ class Doctor(User):
     specialties = models.ManyToManyField(Specialty)
 
     def __str__(self):
-        return self.username
-
+        return f"Dr. {self.first_name} {self.last_name}"
+    class Meta:
+                verbose_name = "Doctor"
+                verbose_name_plural = "Doctors"
 
 class Patient(User):
     national_id = models.CharField(
@@ -58,6 +68,7 @@ class Patient(User):
         unique=True,
         validators=[number_validator]
     )
+
 
     phone = models.CharField(
         max_length=8,
@@ -70,4 +81,7 @@ class Patient(User):
     )
 
     def __str__(self):
-        return self.username
+        return f"P. {self.first_name} {self.last_name}"
+    class Meta:
+                verbose_name = "Patient"
+                verbose_name_plural = "Patients"
