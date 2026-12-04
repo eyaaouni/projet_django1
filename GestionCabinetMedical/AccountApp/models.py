@@ -36,6 +36,7 @@ class Specialty(models.Model):
 
 
 class Doctor(User):
+    
     license_number = models.CharField(
         max_length=6,
         unique=True,
