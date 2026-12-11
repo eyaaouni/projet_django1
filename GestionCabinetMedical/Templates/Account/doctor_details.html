@@ -1,0 +1,32 @@
+<html>
+<head>
+    <title>Détails du docteur</title>
+</head>
+<body>
+
+    <h1>Détails du docteur</h1>
+
+    <p><strong>Nom :</strong> {{ doctor.last_name }}</p>
+    <p><strong>Prénom :</strong> {{ doctor.first_name }}</p>
+    <p><strong>Username :</strong> {{ doctor.username }}</p>
+    <p><strong>Phone :</strong> {{ doctor.phone }}</p>
+
+    <h2>Spécialités :</h2>
+
+    <ul>
+        {% for s in doctor.specialties.all %}
+            <li>{{ s.name }}</li>
+        {% empty %}
+            <li>Aucune spécialité</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Rendez-vous :</h2>
+    <ul>
+        {% for rdv in rdvs %}
+            <li>{{ rdv.date }} - {{ rdv.patient.first_name }} {{ rdv.patient.last_name }} ** {{ rdv.reason }} ** {{ rdv.patient.phone }}</li>
+        {% empty %}
+            <li>Aucun rendez-vous</li>
+        {% endfor %}
+</body>
+</html>
